@@ -1,0 +1,83 @@
+<div
+  class="d-flex justify-content-center align-items-center flex-column vh-100 bg-info"
+>
+  <mat-tab-group (selectedTabChange)="onTabChange($event)">
+    <mat-tab label="Login"> </mat-tab>
+    <mat-tab label="Register"></mat-tab>
+  </mat-tab-group>
+  <form
+    class="d-flex justify-content-center flex-column bg-white p-1 novalidate was-validated"
+    [formGroup]="loginForm"
+    (ngSubmit)="onSubmit()"
+  >
+    <div class="mb-3">
+      <label for="inputEmail" class="form-label">Email address</label>
+      <input
+        type="email"
+        class="form-control"
+        id="inputEmail"
+        formControlName="email"
+        required
+      />
+    </div>
+    <small
+      *ngIf="
+        loginForm.get('email')?.invalid &&
+        (loginForm.get('email')?.dirty || loginForm.get('email')?.touched)
+      "
+    >
+      *Email Required
+    </small>
+
+    <div class="mb-3">
+      <label for="inputPassword" class="form-label">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        id="inputPassword"
+        formControlName="password"
+        required
+      />
+    </div>
+    <small
+      *ngIf="
+        loginForm.get('password')?.invalid &&
+        (loginForm.get('password')?.dirty || loginForm.get('password')?.touched)
+      "
+    >
+      *Password Required
+    </small>
+
+    <button
+      *ngIf="activeIndex == 0"
+      type="submit"
+      class="btn btn-primary col-6 mx-auto"
+      [disabled]="!loginForm.valid"
+    >
+      Submit
+    </button>
+    <button
+      *ngIf="activeIndex == 1"
+      type="submit"
+      class="btn btn-primary col-6 mx-auto"
+      [disabled]="!loginForm.valid"
+    >
+      Register
+    </button>
+  </form>
+  <div class="modal" tabindex="-1" #invalid>
+    <div class="modal-dialog border-danger">
+      <div class="modal-content">
+        @if(activeIndex == 0){
+        <div class="modal-body text-center text-danger">
+          <p>Invalid Credentials</p>
+        </div>
+        } @if(activeIndex == 1){
+        <div class="modal-body text-center text-danger">
+          <p>User Already Exist</p>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
